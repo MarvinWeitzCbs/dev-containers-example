@@ -159,21 +159,7 @@
         // ====================
         // Quality
         // ====================
-        "cSpell.language": "en,de-DE",
-
-        // ====================
-        // Disable Telemetry
-        // ====================
-        "redhat.telemetry.enabled": false,
-        "rest-client.enableTelemetry": false,
-        "sap.ux.annotationModeler.enableTelemetry": false,
-        "sap.ux.applicationModeler.enableTelemetry": false,
-        "sap.ux.guidedAnswer.telemetryEnabled": false,
-        "sap.ux.help.enableTelemetry": false,
-        "sap.ux.serviceModeler.enableTelemetry": false,
-        "sapbas.telemetryEnabled": false,
-        "telemetry.feedback.enabled": false,
-        "telemetry.telemetryLevel": "off"
+        "cSpell.language": "en,de-DE"
       }
     }
   }

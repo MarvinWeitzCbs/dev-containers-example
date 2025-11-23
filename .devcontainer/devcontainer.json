@@ -1,0 +1,180 @@
+{
+  // Container configuration name - identifies this dev container setup
+  "name": "Debian",
+
+  // Build configuration - specifies how to build the container
+  "build": {
+    // Path to the Dockerfile that defines the container image
+    "dockerfile": "Dockerfile"
+  },
+
+  // Mount the local workspace folder into the container
+  // This creates a bind mount that syncs files between your host machine and the container
+  // source: The folder on your host machine (the project root)
+  // target: Where it appears inside the container (/home/vscode/[project-name])
+  // type: bind means real-time, two-way sync of files
+  "workspaceMount": "source=${localWorkspaceFolder},target=/home/vscode/${localWorkspaceFolderBasename},type=bind",
+
+  // Set the working directory inside the container
+  // This is where VS Code will open when you attach to the container
+  // Should match the target path specified in workspaceMount
+  "workspaceFolder": "/home/vscode/${localWorkspaceFolderBasename}",
+
+  // Additional volume mounts for optimizing performance and enabling SSH access
+  "mounts": [
+    // Mount SSH keys from host machine (read-only for security)
+    // Enables git authentication using your existing SSH keys
+    // Works cross-platform: ${localEnv:HOME} for Unix, ${localEnv:USERPROFILE} for Windows
+    "source=${localEnv:HOME}${localEnv:USERPROFILE}/.ssh,target=/tmp/.ssh-mount,type=bind,readonly",
+
+    // Use a named Docker volume for node_modules
+    // Dramatically improves performance by avoiding file sync overhead for thousands of files
+    // node_modules stays in Docker's native filesystem instead of syncing with host
+    "source=${localWorkspaceFolderBasename}-node_modules,target=/home/vscode/${localWorkspaceFolderBasename}/node_modules,type=volume"
+  ],
+
+  // Environment variables available inside the container
+  "containerEnv": {
+    // Pass workspace directory path to scripts and processes
+    // Used by the entrypoint script to locate the project
+    "WORKSPACE_DIR": "/home/vscode/${localWorkspaceFolderBasename}"
+  },
+
+  // Command executed every time the container starts (after stops/restarts)
+  // Copies SSH keys from temporary mount to the container's SSH directory
+  // Ensures git authentication works after container restarts
+  "postStartCommand": "bash /home/vscode/.copy-ssh-keys.sh",
+
+  // Command executed once when the container is first created
+  // Installs all npm dependencies defined in package.json
+  // Runs only on initial setup, not on subsequent starts
+  "postCreateCommand": "npm install",
+
+  // VS Code and tool-specific customizations
+  "customizations": {
+    // VS Code specific settings and extensions
+    "vscode": {
+      // Extensions automatically installed in the container
+      // These are isolated from your local VS Code installation
+      "extensions": [
+        // ====================
+        // General
+        // ====================
+        // GitHub Copilot
+        "GitHub.copilot-chat",
+        // JavaScript/TypeScript linting
+        "dbaeumer.vscode-eslint",
+        // Code formatting
+        "esbenp.prettier-vscode",
+        // Prettify TS errors
+        "YoavBls.pretty-ts-errors",
+        // CSV Editing
+        "janisdd.vscode-edit-csv",
+        // English spell checking
+        "streetsidesoftware.code-spell-checker",
+        // German spell checking
+        "streetsidesoftware.code-spell-checker-german",
+        // Enhanced git functionalities
+        "eamodio.gitlens",
+        // i18n tools and annotations
+        "lokalise.i18n-ally",
+        // Autocomplete path names
+        "christian-kohler.path-intellisense",
+        // XML language support
+        "redhat.vscode-xml",
+        // Markdown linting, editing and preview
+        "DavidAnson.vscode-markdownlint",
+        "yzhang.markdown-all-in-one",
+        "shd101wyy.markdown-preview-enhanced",
+
+        // ====================
+        // CAP
+        // ====================
+        // SAP CDS language support
+        "SAPSE.vscode-cds",
+        // SQLite database viewer
+        "qwtel.sqlite-viewer",
+        // REST API testing
+        "humao.rest-client",
+
+        // ====================
+        // UI5 / Fiori
+        // ====================
+        // Auto Renaming e.g. XML tags
+        "formulahendry.auto-rename-tag",
+        // Multiple Fiori Tools
+        "SAPSE.sap-ux-fiori-tools-extension-pack"
+      ],
+
+      // VS Code settings applied inside the container
+      "settings": {
+        // ====================
+        // Editor
+        // ====================
+        "editor.formatOnSave": true,
+        "editor.formatOnPaste": true,
+        "editor.rulers": [80],
+        "editor.minimap.renderCharacters": false, // Small performance boost
+        "workbench.startupEditor": "none",
+
+        // Automatically update import paths when files are moved or renamed
+        "typescript.updateImportsOnFileMove.enabled": "always",
+        "javascript.updateImportsOnFileMove.enabled": "always",
+
+        // Default formatters for specific file types
+        "[cds]": {
+          "editor.defaultFormatter": "SAPSE.vscode-cds"
+        },
+        "[markdown]": {
+          "editor.defaultFormatter": "yzhang.markdown-all-in-one"
+        },
+        "[javascript][typescript][json][typescriptreact]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode"
+        },
+
+        // ====================
+        // Extensions
+        // ====================
+        "extensions.ignoreRecommendations": true,
+        "github.copilot.nextEditSuggestions.enabled": true,
+        "gitlens.hovers.currentLine.over": "line",
+        "i18n-ally.displayLanguage": "de",
+        "i18n-ally.enabledFrameworks": ["ui5"],
+        "i18n-ally.keystyle": "flat",
+        "i18n-ally.localesPaths": ["i18n", "webapp/i18n"],
+        "i18n-ally.sourceLanguage": "de",
+        // Usage pattern for i18n keys in translation function t('key')
+        "i18n-ally.regex.usageMatchAppend": ["\\bt\\(['\"`]({key})['\"`]\\)"],
+
+        // ====================
+        // Scripts
+        // ====================
+        "npm.scriptRunner": "node",
+
+        // ====================
+        // Git
+        // ====================
+        "git.openRepositoryInParentFolders": "always",
+
+        // ====================
+        // Quality
+        // ====================
+        "cSpell.language": "en,de-DE",
+
+        // ====================
+        // Disable Telemetry
+        // ====================
+        "redhat.telemetry.enabled": false,
+        "rest-client.enableTelemetry": false,
+        "sap.ux.annotationModeler.enableTelemetry": false,
+        "sap.ux.applicationModeler.enableTelemetry": false,
+        "sap.ux.guidedAnswer.telemetryEnabled": false,
+        "sap.ux.help.enableTelemetry": false,
+        "sap.ux.serviceModeler.enableTelemetry": false,
+        "sapbas.telemetryEnabled": false,
+        "telemetry.feedback.enabled": false,
+        "telemetry.telemetryLevel": "off"
+      }
+    }
+  }
+}

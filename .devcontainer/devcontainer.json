@@ -1,6 +1,6 @@
 {
   // Container configuration name - identifies this dev container setup
-  "name": "Debian",
+  "name": "Dev Container Example",
 
   // Build configuration - specifies how to build the container
   "build": {

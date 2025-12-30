@@ -13,18 +13,6 @@
   // Name docker container
   "runArgs": ["--name=dev-containers-example"],
 
-  // Mount the local workspace folder into the container
-  // This creates a bind mount that syncs files between your host machine and the container
-  // source: The folder on your host machine (the project root)
-  // target: Where it appears inside the container (/home/vscode/[project-name])
-  // type: bind means real-time, two-way sync of files
-  "workspaceMount": "source=${localWorkspaceFolder},target=/home/vscode/${localWorkspaceFolderBasename},type=bind",
-
-  // Set the working directory inside the container
-  // This is where VS Code will open when you attach to the container
-  // Should match the target path specified in workspaceMount
-  "workspaceFolder": "/home/vscode/${localWorkspaceFolderBasename}",
-
   // Command executed once when the container is first created
   // Installs all npm dependencies defined in package.json
   // Runs only on initial setup, not on subsequent starts

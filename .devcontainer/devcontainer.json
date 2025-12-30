@@ -8,6 +8,9 @@
     "dockerfile": "Dockerfile"
   },
 
+  // Name docker container
+  "runArgs": ["--name=dev-containers-example"],
+
   // Mount the local workspace folder into the container
   // This creates a bind mount that syncs files between your host machine and the container
   // source: The folder on your host machine (the project root)

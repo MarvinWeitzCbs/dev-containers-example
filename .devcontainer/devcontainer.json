@@ -20,31 +20,6 @@
   // Should match the target path specified in workspaceMount
   "workspaceFolder": "/home/vscode/${localWorkspaceFolderBasename}",
 
-  // Additional volume mounts for optimizing performance and enabling SSH access
-  "mounts": [
-    // Mount SSH keys from host machine (read-only for security)
-    // Enables git authentication using your existing SSH keys
-    // Works cross-platform: ${localEnv:HOME} for Unix, ${localEnv:USERPROFILE} for Windows
-    "source=${localEnv:HOME}${localEnv:USERPROFILE}/.ssh,target=/tmp/.ssh-mount,type=bind,readonly",
-
-    // Use a named Docker volume for node_modules
-    // Dramatically improves performance by avoiding file sync overhead for thousands of files
-    // node_modules stays in Docker's native filesystem instead of syncing with host
-    "source=${localWorkspaceFolderBasename}-node_modules,target=/home/vscode/${localWorkspaceFolderBasename}/node_modules,type=volume"
-  ],
-
-  // Environment variables available inside the container
-  "containerEnv": {
-    // Pass workspace directory path to scripts and processes
-    // Used by the entrypoint script to locate the project
-    "WORKSPACE_DIR": "/home/vscode/${localWorkspaceFolderBasename}"
-  },
-
-  // Command executed every time the container starts (after stops/restarts)
-  // Copies SSH keys from temporary mount to the container's SSH directory
-  // Ensures git authentication works after container restarts
-  "postStartCommand": "bash /home/vscode/.copy-ssh-keys.sh",
-
   // Command executed once when the container is first created
   // Installs all npm dependencies defined in package.json
   // Runs only on initial setup, not on subsequent starts

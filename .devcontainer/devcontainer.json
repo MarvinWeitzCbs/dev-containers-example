@@ -5,7 +5,9 @@
   // Build configuration - specifies how to build the container
   "build": {
     // Path to the Dockerfile that defines the container image
-    "dockerfile": "Dockerfile"
+    "dockerfile": "Dockerfile",
+    // Tag for the built container image
+    "options": ["--tag=dev-containers-example"]
   },
 
   // Name docker container

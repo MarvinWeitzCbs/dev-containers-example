@@ -1,1 +1,1 @@
-FROM cbsgroupdocker/devcontainer:latest
+FROM cbsgroupdocker/cbs-devcontainer:latest

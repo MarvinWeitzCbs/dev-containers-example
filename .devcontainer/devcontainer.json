@@ -11,10 +11,8 @@
   // Name docker container
   "runArgs": ["--name=dev-containers-example"],
 
-  // Command executed once when the container is first created
-  // Installs all npm dependencies defined in package.json
-  // Runs only on initial setup, not on subsequent starts
-  "postCreateCommand": "npm install",
+  // Post-create command to set up npm authentication and install dependencies
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
 
   // VS Code and tool-specific customizations
   "customizations": {
@@ -53,6 +51,25 @@
         "yzhang.markdown-all-in-one",
         "shd101wyy.markdown-preview-enhanced",
 
+        // easy switch between projects
+        "alefragnani.project-manager",
+        // resource monitor
+        "mutantdino.resourcemonitor",
+        // bookmark code places
+        "alefragnani.Bookmarks",
+        // structured view on ToDo. FixMe commandserrr
+        "Gruntfuggly.todo-tree",
+        // highlight columns in CSV, TSV
+        "mechatroner.rainbow-csv",
+        // useful for tempplate string
+        "meganrogge.template-string-converter",
+        // display errors inline
+        "usernamehw.errorlens",
+        //live share VS code
+        "MS-vsliveshare.vsliveshare",
+        // show package.json dependencies updates
+        "codeandstuff.package-json-upgrade",
+
         // ====================
         // CAP
         // ====================
@@ -69,7 +86,13 @@
         // Auto Renaming e.g. XML tags
         "formulahendry.auto-rename-tag",
         // Multiple Fiori Tools
-        "SAPSE.sap-ux-fiori-tools-extension-pack"
+        "SAPSE.sap-ux-fiori-tools-extension-pack",
+
+        // ====================
+        // Tasks
+        // ====================
+        // Better variables in tasks
+        "rioj7.command-variable"
       ],
 
       // VS Code settings applied inside the container
@@ -79,6 +102,9 @@
         // ====================
         "editor.formatOnSave": true,
         "editor.formatOnPaste": true,
+        "editor.codeActionsOnSave": {
+          "source.fixAll.eslint": "always"
+        },
         "editor.rulers": [80],
         "editor.minimap.renderCharacters": false, // Small performance boost
         "workbench.startupEditor": "none",
